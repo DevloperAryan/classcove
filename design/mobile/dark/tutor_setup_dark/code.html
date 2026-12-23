@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutor Setup (Dark) — ClassCove</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'link-yellow': '#F2C200',
+        'link-yellow-light': '#8A6800',
+        'progress-mint': '#2FE0C0',
+        'progress-yellow': '#F2C200',
+        'status-paid': '#1F7A44',
+        'status-paid-dark': '#5EE08E',
+        'status-paid-bg': '#E6F6EC',
+        'status-partial': '#9A5B00',
+        'status-partial-bg': '#FFF3DC',
+        'status-unpaid': '#C22E2E',
+        'status-unpaid-dark': '#FF8A8A',
+        'status-unpaid-bg': '#FDE8E8',
+        'status-unset': '#5E6378',
+        'status-unset-bg': '#ECEEF7',
+        'light-background': '#F4F5FB',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-on-surface-muted': '#656A7E',
+        'light-surface-subtle': '#ECEEF7',
+        'light-on-surface-subtle': '#111111',
+        'light-primary': '#111111',
+        'light-on-primary': '#FFFFFF',
+        'light-icon-surface': '#FFFFFF',
+        'light-on-icon-surface': '#111111',
+        'light-pastel-lavender': '#C9CCF5',
+        'light-on-pastel-lavender': '#111111',
+        'light-pastel-mustard': '#DDCF80',
+        'light-on-pastel-mustard': '#111111',
+        'light-pastel-mint': '#C8E6DD',
+        'light-on-pastel-mint': '#111111',
+        'light-pastel-peach': '#F0DFD2',
+        'light-on-pastel-peach': '#111111',
+        'light-outline': '#E2E5F1',
+        'dark-background': '#111322',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#1B1E33',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#A3A8C0',
+        'dark-surface-subtle': '#262A44',
+        'dark-on-surface-subtle': '#FFFFFF',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#111111',
+        'dark-icon-surface': '#262A44',
+        'dark-on-icon-surface': '#FFFFFF',
+        'dark-pastel-lavender': '#3A3F7A',
+        'dark-on-pastel-lavender': '#FFFFFF',
+        'dark-pastel-mustard': '#6B6130',
+        'dark-on-pastel-mustard': '#FFFFFF',
+        'dark-pastel-mint': '#24574D',
+        'dark-on-pastel-mint': '#FFFFFF',
+        'dark-pastel-peach': '#5A463A',
+        'dark-on-pastel-peach': '#FFFFFF',
+        'dark-outline': '#2D3250',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-background dark:bg-dark-background relative flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="flex items-center justify-between px-xl pt-lg pb-sm">
+      <button data-component-id="\&#34;button-icon-dark\&#34;" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="w-11 h-11 rounded-full bg-light-icon-surface dark:bg-dark-icon-surface text-light-on-icon-surface dark:text-dark-on-icon-surface inline-flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+      <button data-component-id="\&#34;button-icon-dark\&#34;" data-component-type="button" data-component-variant="icon" type="button" aria-label="Help" class="w-11 h-11 rounded-full bg-light-icon-surface dark:bg-dark-icon-surface text-light-on-icon-surface dark:text-dark-on-icon-surface inline-flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-[20px]">help_outline</span>
+      </button>
+    </header>
+    <main class="flex-1 px-xl pb-2xl flex flex-col gap-xl">
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background mb-1">Set Up Your Office</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Students will see this coaching identity on their home screen.</p>
+      </div>
+
+      <div class="flex items-center gap-lg rounded-lg bg-light-surface dark:bg-dark-surface p-lg shadow-sm">
+        <img src="images/image_1.png" alt="Bright Academy" class="w-16 h-16 rounded-full object-cover">
+        <div class="flex-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Coaching Photo</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Upload logo or tutor portrait</p>
+        </div>
+        <button type="button" class="rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface px-4 py-2 font-label text-label-sm">
+          <span data-design-text-token="label-sm">Change</span>
+        </button>
+      </div>
+
+      <form class="flex flex-col gap-lg">
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Coaching Name</span>
+          <input type="text" value="Bright Academy" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-none px-4 py-3.5 text-body-lg text-light-on-surface dark:text-dark-on-surface shadow-sm focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Tutor Name</span>
+          <input type="text" value="Rajesh Kulkarni" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-none px-4 py-3.5 text-body-lg text-light-on-surface dark:text-dark-on-surface shadow-sm focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Contact Number</span>
+          <input type="tel" value="+91 98204 51230" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-none px-4 py-3.5 text-body-lg text-light-on-surface dark:text-dark-on-surface shadow-sm tabular-nums focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Short Description</span>
+          <textarea rows="2" class="w-full rounded-md bg-light-surface dark:bg-dark-surface border-none px-4 py-3 text-body-md text-light-on-surface dark:text-dark-on-surface shadow-sm focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">Class 9–12 Mathematics &amp; Physics coaching in Pune.</textarea>
+        </label>
+      </form>
+
+      <button data-component-id="\&#34;button-primary-dark\&#34;" data-component-type="button" data-component-variant="primary" type="button" class="mt-auto w-full rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-4 font-label text-label-lg shadow-sm">
+        <span data-design-text-token="label-lg">Create Coaching Office</span>
+      </button>
+    </main>
+  </div>
+
+
+</body></html>
