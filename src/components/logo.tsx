@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const FULL_SIZE_CLASSES = {
@@ -18,54 +19,78 @@ export interface LogoProps {
   variant?: "full" | "icon";
   size?: "sm" | "md" | "lg";
   preload?: boolean;
+  href?: string;
+  ariaLabel?: string;
   className?: string;
 }
 
 /**
  * Renders the ClassCove brand mark from public/logo without recoloring or redrawing.
+ * When `href` is provided, wraps the mark in an accessible next/link.
  */
 export function Logo({
   variant = "full",
   size = "md",
   preload = false,
+  href,
+  ariaLabel = "ClassCove home",
   className,
 }: LogoProps) {
-  if (variant === "icon") {
-    return (
-      <span className={cn("inline-flex shrink-0 items-center", className)}>
+  const imageAlt = href ? "" : "ClassCove";
+
+  const content =
+    variant === "icon" ? (
+      <Image
+        src="/logo/classcove-app-icon.svg"
+        alt={imageAlt}
+        width={56}
+        height={56}
+        preload={preload}
+        className={cn(ICON_SIZE_CLASSES[size], "rounded-sm object-contain")}
+      />
+    ) : (
+      <>
         <Image
-          src="/logo/classcove-app-icon.svg"
-          alt="ClassCove"
-          width={56}
-          height={56}
+          src="/logo/classcove-logo-light.png"
+          alt={imageAlt}
+          width={320}
+          height={90}
           preload={preload}
-          className={cn(ICON_SIZE_CLASSES[size], "rounded-sm object-contain")}
+          className={cn(FULL_SIZE_CLASSES[size], "object-contain dark:hidden")}
         />
-      </span>
+        <Image
+          src="/logo/classcove-logo-dark.png"
+          alt={imageAlt}
+          width={320}
+          height={90}
+          preload={preload}
+          className={cn(
+            FULL_SIZE_CLASSES[size],
+            "hidden object-contain dark:block"
+          )}
+        />
+      </>
+    );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        prefetch={true}
+        aria-label={ariaLabel}
+        className={cn(
+          "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm outline-none transition-opacity duration-[var(--duration-state-change)] ease-state-change hover:opacity-85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          className
+        )}
+      >
+        {content}
+      </Link>
     );
   }
 
   return (
     <span className={cn("inline-flex shrink-0 items-center", className)}>
-      <Image
-        src="/logo/classcove-logo-light.png"
-        alt="ClassCove"
-        width={320}
-        height={90}
-        preload={preload}
-        className={cn(FULL_SIZE_CLASSES[size], "object-contain dark:hidden")}
-      />
-      <Image
-        src="/logo/classcove-logo-dark.png"
-        alt="ClassCove"
-        width={320}
-        height={90}
-        preload={preload}
-        className={cn(
-          FULL_SIZE_CLASSES[size],
-          "hidden object-contain dark:block"
-        )}
-      />
+      {content}
     </span>
   );
 }

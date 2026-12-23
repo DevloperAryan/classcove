@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} h-full scroll-pb-28 antialiased md:scroll-pb-8`}
     >
       <body className="min-h-full flex flex-col bg-background text-on-background">
         <ThemeProvider

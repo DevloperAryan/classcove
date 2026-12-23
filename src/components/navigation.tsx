@@ -5,9 +5,13 @@ import Link from "next/link";
 import {
   Award,
   Bell,
+  ClipboardList,
   Home,
   Layers,
+  LayoutDashboard,
   LayoutGrid,
+  Megaphone,
+  Settings,
   User,
   Users,
   Wallet,
@@ -30,21 +34,42 @@ export const TUTOR_NAV_ITEMS: readonly NavItem[] = [
   { id: "batches", label: "Batches", href: "/tutor/batches", icon: Layers },
   { id: "students", label: "Students", href: "/tutor/students", icon: Users },
   { id: "fees", label: "Fees", href: "/tutor/fees", icon: Wallet },
-  { id: "more", label: "More", href: "/tutor/tests", icon: LayoutGrid },
+  { id: "more", label: "More", href: "/tutor/more", icon: LayoutGrid },
+];
+
+export const TUTOR_SIDEBAR_ITEMS: readonly NavItem[] = [
+  { id: "home", label: "Dashboard", href: "/tutor", icon: LayoutDashboard },
+  { id: "batches", label: "My Batches", href: "/tutor/batches", icon: Layers },
+  { id: "students", label: "Students", href: "/tutor/students", icon: Users },
+  {
+    id: "tests",
+    label: "Tests & Marks",
+    href: "/tutor/tests",
+    icon: ClipboardList,
+  },
+  { id: "fees", label: "Fees Tracker", href: "/tutor/fees", icon: Wallet },
+  {
+    id: "announcements",
+    label: "Announcements",
+    href: "/tutor/announcements",
+    icon: Megaphone,
+  },
+  { id: "settings", label: "Settings", href: "/tutor/settings", icon: Settings },
 ];
 
 export const STUDENT_NAV_ITEMS: readonly NavItem[] = [
-  { id: "home", label: "Home", href: "/student", icon: Home },
-  { id: "results", label: "Results", href: "/student/results", icon: Award },
-  { id: "fees", label: "Fees", href: "/student/fees", icon: Wallet },
-  { id: "alerts", label: "Alerts", href: "/student/alerts", icon: Bell },
-  { id: "profile", label: "Profile", href: "/student/profile", icon: User },
+  { id: "home", label: "Home", href: "/s", icon: Home },
+  { id: "results", label: "Results", href: "/s/results", icon: Award },
+  { id: "fees", label: "Fees", href: "/s/fees", icon: Wallet },
+  { id: "alerts", label: "Alerts", href: "/s/alerts", icon: Bell },
+  { id: "profile", label: "Profile", href: "/s/profile", icon: User },
 ];
 
 function renderNavElement(
   item: NavItem,
   isActive: boolean,
   onSelect: ((id: string) => void) | undefined,
+  onNavigate: ((id: string) => void) | undefined,
   className: string,
   ariaLabel: string | undefined,
   title: string | undefined,
@@ -85,9 +110,11 @@ function renderNavElement(
     <Link
       key={item.id}
       href={item.href}
+      prefetch={true}
       aria-label={ariaLabel}
       title={title}
       aria-current={isActive ? "page" : undefined}
+      onNavigate={onNavigate ? () => onNavigate(item.id) : undefined}
       className={className}
     >
       {children}
@@ -100,6 +127,7 @@ export interface BottomNavProps {
   items?: readonly NavItem[];
   activeId: string;
   onSelect?: (id: string) => void;
+  onNavigate?: (id: string) => void;
   /** "fixed" pins to the bottom on mobile (<768px); "embedded" renders inline for preview frames. */
   mode?: "fixed" | "embedded";
   ariaLabel?: string;
@@ -114,6 +142,7 @@ export function BottomNav({
   items,
   activeId,
   onSelect,
+  onNavigate,
   mode = "fixed",
   ariaLabel,
   className,
@@ -129,7 +158,7 @@ export function BottomNav({
       aria-label={label}
       className={cn(
         mode === "fixed"
-          ? "sticky bottom-0 z-30 mt-auto bg-background/95 px-5 pt-2 pb-4 backdrop-blur-xs md:hidden"
+          ? "sticky bottom-0 z-30 mt-auto bg-background/95 px-5 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xs md:hidden"
           : "w-full",
         className
       )}
@@ -150,6 +179,7 @@ export function BottomNav({
             item,
             isActive,
             onSelect,
+            onNavigate,
             itemClass,
             undefined,
             undefined,
@@ -182,7 +212,10 @@ export interface SidebarNavProps {
   items?: readonly NavItem[];
   activeId: string;
   onSelect?: (id: string) => void;
+  onNavigate?: (id: string) => void;
   workspaceName?: string;
+  logoHref?: string;
+  logoAriaLabel?: string;
   /** "responsive" shows icon-only rail on tablet (768-1023px) and 240px sidebar on desktop (1024px+). */
   layout?: "responsive" | "collapsed" | "expanded";
   footer?: React.ReactNode;
@@ -197,7 +230,10 @@ export function SidebarNav({
   items = TUTOR_NAV_ITEMS,
   activeId,
   onSelect,
+  onNavigate,
   workspaceName = "Bright Academy",
+  logoHref,
+  logoAriaLabel = "ClassCove Tutor home",
   layout = "responsive",
   footer,
   ariaLabel = "Tutor sidebar navigation",
@@ -227,10 +263,21 @@ export function SidebarNav({
           )}
         >
           {isCollapsedOnly ? (
-            <Logo variant="icon" size="md" />
+            <Logo
+              variant="icon"
+              size="md"
+              href={logoHref}
+              ariaLabel={logoAriaLabel}
+            />
           ) : layout === "expanded" ? (
             <div className="flex flex-col gap-1">
-              <Logo variant="full" size="sm" />
+              <Logo
+                variant="full"
+                size="sm"
+                href={logoHref}
+                ariaLabel={logoAriaLabel}
+                className={logoHref ? "justify-start" : undefined}
+              />
               {workspaceName && (
                 <span className="truncate text-label-sm text-on-surface-muted">
                   {workspaceName}
@@ -239,9 +286,21 @@ export function SidebarNav({
             </div>
           ) : (
             <>
-              <Logo variant="icon" size="md" className="lg:hidden" />
+              <Logo
+                variant="icon"
+                size="md"
+                href={logoHref}
+                ariaLabel={logoAriaLabel}
+                className="lg:hidden"
+              />
               <div className="hidden flex-col gap-1 lg:flex">
-                <Logo variant="full" size="sm" />
+                <Logo
+                  variant="full"
+                  size="sm"
+                  href={logoHref}
+                  ariaLabel={logoAriaLabel}
+                  className={logoHref ? "justify-start" : undefined}
+                />
                 {workspaceName && (
                   <span className="truncate text-label-sm text-on-surface-muted">
                     {workspaceName}
@@ -272,6 +331,7 @@ export function SidebarNav({
               item,
               isActive,
               onSelect,
+              onNavigate,
               itemClass,
               isCollapsedOnly ? item.label : undefined,
               isCollapsedOnly || isResponsive ? item.label : undefined,
@@ -325,6 +385,9 @@ export interface TopNavProps {
   items?: readonly NavItem[];
   activeId: string;
   onSelect?: (id: string) => void;
+  onNavigate?: (id: string) => void;
+  logoHref?: string;
+  logoAriaLabel?: string;
   actions?: React.ReactNode;
   /** "responsive" hides below 768px; "embedded" stays visible inside preview frames. */
   mode?: "responsive" | "embedded";
@@ -339,6 +402,9 @@ export function TopNav({
   items = STUDENT_NAV_ITEMS,
   activeId,
   onSelect,
+  onNavigate,
+  logoHref,
+  logoAriaLabel = "ClassCove Student home",
   actions,
   mode = "responsive",
   ariaLabel = "Student top navigation",
@@ -353,7 +419,12 @@ export function TopNav({
       )}
     >
       <div className="mx-auto flex min-h-16 w-full max-w-[1100px] items-center justify-between gap-4 px-5 py-2.5">
-        <Logo variant="full" size="sm" />
+        <Logo
+          variant="full"
+          size="sm"
+          href={logoHref}
+          ariaLabel={logoAriaLabel}
+        />
 
         <nav
           aria-label={ariaLabel}
@@ -374,6 +445,7 @@ export function TopNav({
               item,
               isActive,
               onSelect,
+              onNavigate,
               itemClass,
               undefined,
               undefined,
