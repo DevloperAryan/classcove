@@ -1,4 +1,5 @@
 import { Logo } from "@/components/logo";
+import { PreviewFeatureShowcase } from "@/components/preview-feature-showcase";
 import { PreviewShowcase } from "@/components/preview-showcase";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -370,13 +371,30 @@ export default function PreviewPage() {
                 Part 1: Primitives &amp; Core Components
               </h2>
               <p className="text-body-md text-on-surface-muted">
-                Part 2 feature components (PageHeader, StatCard, BatchCard,
-                StudentRow, ResponsiveTable, FormSheet) will follow after review.
+                Reusable primitives, form wrappers, navigation, and feedback
+                states.
               </p>
             </div>
           </div>
 
           <PreviewShowcase />
+        </section>
+
+        {/* Part 2: Feature Components */}
+        <section className="flex flex-col gap-4 border-t border-outline pt-6 pb-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="text-headline-lg text-on-background">
+                Part 2: Feature Components
+              </h2>
+              <p className="text-body-md text-on-surface-muted">
+                StatCard, BatchCard, StudentRow, ResponsiveTable, and FormSheet
+                in Light and Dark themes.
+              </p>
+            </div>
+          </div>
+
+          <PreviewFeatureShowcase />
         </section>
       </div>
     </div>
