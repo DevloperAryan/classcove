@@ -3,7 +3,7 @@
 Agent: read this before every task. Update it after each task is tested. Keep it short.
 
 ## Current step
-Step 3 complete (app layouts, navigation, placeholders, and fixes); next: remaining Step 2 feature components (`StatCard`, `BatchCard`, `StudentRow`, `ResponsiveTable`, `FormSheet`)
+Auth & onboarding UI built and verified (`/tutor/login`, `/tutor/setup`, `/s/login` — UI only); next: `/` splash/login or remaining screens
 
 ## Done
 - Next.js project, shadcn init, packages installed
@@ -12,16 +12,9 @@ Step 3 complete (app layouts, navigation, placeholders, and fixes); next: remain
 - `docs/blueprint.md` added
 - UI step 1: DESIGN.md tokens in globals.css, Plus Jakarta Sans, next-themes + ThemeToggle, public/logo + Logo, temporary /preview page
 - UI step 2 (Part 1): shadcn `base-nova` primitives (updated `button`), form field wrappers (`form-field.tsx`), core components (`card`, `progress-bar`, `chip`, `status-pill`, `search-bar`, `navigation`, `empty-state`, `loading-skeleton`, `error-message`, `confirm-dialog`), and `/preview` showcase
-- UI step 2 (Part 2, partial): `PageHeader` built
+- UI step 2 (Part 2): `PageHeader`, `StatCard`, `BatchCard`, `StudentRow`, `ResponsiveTable`, and `FormSheet` built and showcased on `/preview` (Light & Dark)
 - Step 3: responsive Tutor shell (`BottomNav` 5 tabs `<768px`, `SidebarNav` 7 links icon-only `768–1023px` / full `1024px+`) and Student shell under `/s` (`BottomNav` `<768px`, `TopNav` `768px+`), `/tutor/more`, and empty placeholder pages for all routes (including `/tutor/tests/new`, `/tutor/announcements/new`, `/`, `/tutor/login`, `/tutor/setup`, `/s/login`) with `PageHeader` + `EmptyState`
 - Step 3 fixes: fixed `cn` custom `font-size` tokens via `createCn` in `src/lib/utils.ts` and updated all 13 `src/components/ui/*` imports; added accessible role-home `Logo` links (`/tutor`, `/s`, `/`) in sidebar, top nav, and mobile `PageHeader`; made `TutorShell`/`StudentShell` Server Components with optimistic active tab state, `prefetch={true}`, and `loading.tsx` skeletons
-
-## Pending Step 2 feature components
-- `StatCard`
-- `BatchCard`
-- `StudentRow`
-- `ResponsiveTable`
-- `FormSheet`
 
 ## To check
 - Supabase link succeeded
@@ -31,9 +24,9 @@ Step 3 complete (app layouts, navigation, placeholders, and fixes); next: remain
 | Screen | Phone | Desktop | Both themes | Tested |
 |---|---|---|---|---|
 | Splash & Login (`/`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
-| Tutor Login & Register (`/tutor/login`) | Todo (adapt) | Todo (design) | Todo (L+D design) | Placeholder |
-| Student Login (`/s/login`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
-| Tutor Setup (`/tutor/setup`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
+| Tutor Login & Register (`/tutor/login`) | Done (adapt) | Done (design) | Yes (L+D) | Yes (UI only) |
+| Student Login (`/s/login`) | Done (design) | Done (adapt) | Yes (L+D) | Yes (UI only) |
+| Tutor Setup (`/tutor/setup`) | Done (design) | Done (adapt) | Yes (L+D) | Yes (UI only) |
 | Tutor Dashboard (`/tutor`) | Todo (design) | Todo (design) | Todo (L+D design) | Placeholder |
 | My Batches (`/tutor/batches`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
 | Batch Details (`/tutor/batches/[batchId]`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
@@ -65,10 +58,15 @@ Step 3 complete (app layouts, navigation, placeholders, and fixes); next: remain
 - Student routes under `/s/*`
 - Tutor sidebar has 7 links from 768px+; phone bottom nav has 5 tabs (`More` links to Tests, Announcements, Settings)
 
+- Student login uses Registered Phone + Password (tutor creates accounts and shares password; no student self-registration)
+- Tutor register uses Email + Password + Confirm Password (Coaching Name collected only on `/tutor/setup`)
+
 ## Known issues
 - None yet
 
 ## Log (newest first, one line per task)
+- 2026-12-23: Built & verified UI-only `/tutor/login` (with Register + Forgot Password sheet), `/tutor/setup` (live desktop preview + photo picker), and `/s/login` (Phone + Password); fixed dark-mode `Checkbox` checked specificity, mobile Coaching Photo wrap, tablet spacing, non-breaking `₹`, and semantic preview links (`tsc`, `lint`, `build`, Lighthouse 100s, Chrome QA across 360px–1440px L+D)
+- 2026-12-23: Completed UI Step 2 Part 2 (`StatCard`, `BatchCard`, `StudentRow`, `ResponsiveTable`, `FormSheet`) on `/preview` and marked Steps 2 & 3 complete in `PROGRESS.md`
 - 2026-12-23: Closed Step 3 with fixes: `createCn` custom font-size config + 13 `ui/*` imports, role-home `Logo` links, Server Component shells + optimistic active tab + `prefetch` + `loading.tsx`, and updated `PROGRESS.md` (`/s/*` routes + pending Step 2 feature components)
 - 2026-12-23: Built Step 3 app layouts (`TutorShell`, `StudentShell`), `PageHeader`, `/tutor/more`, and empty placeholder pages for all routes (33/33 build + HTTP 200 verified)
 - 2026-12-23: Added shadcn primitives (`base-nova`), updated `button.tsx`, built Part 1 core components + form field wrappers, and showcased on `/preview` (tsc, lint, build, /preview HTTP 200 verified)
