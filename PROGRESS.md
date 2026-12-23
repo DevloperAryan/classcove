@@ -3,13 +3,15 @@
 Agent: read this before every task. Update it after each task is tested. Keep it short.
 
 ## Current step
-Ready for next UI step (UI step 1 complete)
+UI step 2 Part 1 complete (primitives & core components on /preview); ready for Part 2 feature components
 
 ## Done
 - Next.js project, shadcn init, packages installed
 - Supabase project created and CLI set up
 - Stitch designs and logos exported into design/
+- `docs/blueprint.md` added
 - UI step 1: DESIGN.md tokens in globals.css, Plus Jakarta Sans, next-themes + ThemeToggle, public/logo + Logo, temporary /preview page
+- UI step 2 (Part 1): shadcn `base-nova` primitives (updated `button`), form field wrappers (`form-field.tsx`), core components (`card`, `progress-bar`, `chip`, `status-pill`, `search-bar`, `navigation`, `empty-state`, `loading-skeleton`, `error-message`, `confirm-dialog`), and `/preview` showcase
 
 ## To check
 - Supabase link succeeded
@@ -53,4 +55,5 @@ Ready for next UI step (UI step 1 complete)
 - None yet
 
 ## Log (newest first, one line per task)
+- 2026-12-23: Added shadcn primitives (`base-nova`), updated `button.tsx`, built Part 1 core components + form field wrappers, and showcased on `/preview` (tsc, lint, build, /preview HTTP 200 verified)
 - 2026-12-23: Added DESIGN.md tokens, Plus Jakarta Sans, next-themes + ThemeToggle, public/logo + Logo, and /preview (tsc, lint, build, /preview HTTP 200 verified)
