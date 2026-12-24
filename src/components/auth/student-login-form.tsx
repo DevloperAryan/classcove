@@ -3,12 +3,13 @@
 import * as React from "react";
 import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Lock, Phone } from "lucide-react";
+import { ArrowRight, Info, Lock, Phone } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { AuthIconInput, PasswordInput } from "@/components/auth/auth-inputs";
 import { AuthPreviewNotice } from "@/components/auth/auth-preview-notice";
 import { FormField } from "@/components/form-field";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import {
   normalizeIndianPhone,
   studentLoginSchema,
@@ -19,6 +20,7 @@ export function StudentLoginForm() {
   const [submittedPhone, setSubmittedPhone] = React.useState<string | null>(
     null
   );
+  const [showForgotNote, setShowForgotNote] = React.useState(false);
 
   const {
     register,
@@ -104,22 +106,59 @@ export function StudentLoginForm() {
               )}
             </FormField>
 
-            <FormField
-              id="student-login-password"
-              label="Password"
-              required
-              error={errors.password?.message}
-            >
-              {(controlProps) => (
-                <PasswordInput
-                  {...controlProps}
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  icon={<Lock />}
-                  {...register("password")}
-                />
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor="student-login-password" className="gap-1">
+                  <span>Password</span>
+                  <span aria-hidden="true" className="text-status-unpaid">
+                    *
+                  </span>
+                </Label>
+                <button
+                  type="button"
+                  aria-expanded={showForgotNote}
+                  aria-controls="student-forgot-password-note"
+                  onClick={() => setShowForgotNote((prev) => !prev)}
+                  className="inline-flex min-h-11 items-center rounded-sm px-1 text-label-sm font-semibold text-link underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-8"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <PasswordInput
+                id="student-login-password"
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                aria-invalid={errors.password ? true : undefined}
+                aria-describedby={
+                  errors.password ? "student-login-password-error" : undefined
+                }
+                icon={<Lock />}
+                {...register("password")}
+              />
+              {errors.password?.message && (
+                <p
+                  id="student-login-password-error"
+                  role="alert"
+                  className="text-label-sm font-medium text-status-unpaid"
+                >
+                  {errors.password.message}
+                </p>
               )}
-            </FormField>
+              {showForgotNote && (
+                <div
+                  id="student-forgot-password-note"
+                  role="status"
+                  aria-live="polite"
+                  className="mt-1 flex items-start gap-2.5 rounded-lg border border-outline/70 bg-surface-subtle/80 px-3.5 py-3 text-body-md text-on-surface"
+                >
+                  <Info
+                    className="mt-0.5 size-4 shrink-0 text-on-surface-muted"
+                    aria-hidden="true"
+                  />
+                  <p>Ask your tutor to reset your password.</p>
+                </div>
+              )}
+            </div>
 
             <Button
               type="submit"

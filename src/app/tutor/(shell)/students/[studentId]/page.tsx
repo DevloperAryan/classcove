@@ -1,27 +1,15 @@
-import { User } from "lucide-react";
-import { EmptyState } from "@/components/empty-state";
-import { PageHeader } from "@/components/page-header";
+import { Suspense } from "react";
+import { StudentProfileView } from "@/components/tutor/students/student-profile-view";
+import { StudentProfileSkeleton } from "@/components/tutor/students/students-skeletons";
 
-export default function TutorStudentDetailPage() {
+export default async function TutorStudentDetailPage({
+  params,
+}: PageProps<"/tutor/students/[studentId]">) {
+  const { studentId } = await params;
+
   return (
-    <>
-      <PageHeader
-        backHref="/tutor/students"
-        eyebrow="Student Profile"
-        title="Student Details"
-        subtitle="Enrolled batches, test performance history, and fee summary."
-      />
-
-      <EmptyState
-        icon={<User className="size-6" />}
-        tone="peach"
-        title="Student profile view coming soon"
-        description="Full student profile, batch memberships, test marks, and fee status will load here."
-        action={{
-          label: "Back to Students",
-          href: "/tutor/students",
-        }}
-      />
-    </>
+    <Suspense fallback={<StudentProfileSkeleton />}>
+      <StudentProfileView studentId={studentId} />
+    </Suspense>
   );
 }
