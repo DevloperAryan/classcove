@@ -1,4 +1,5 @@
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Card, type PastelTone } from "@/components/card";
@@ -9,7 +10,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface BatchAvatar {
@@ -26,6 +27,10 @@ export interface BatchCardProps {
   studentCountLabel?: string;
   tone?: PastelTone;
   avatars?: readonly BatchAvatar[];
+  illustration?: {
+    src: string;
+    alt: string;
+  };
   footerNote?: string;
   href?: string;
   actionLabel?: string;
@@ -34,7 +39,7 @@ export interface BatchCardProps {
 }
 
 /**
- * Pastel batch hero card showing batch code, name, student count, schedule, avatar stack, and optional open action.
+ * Pastel batch hero card showing batch code, name, student count, schedule, avatar stack, optional illustration, and open action.
  */
 export function BatchCard({
   code,
@@ -44,6 +49,7 @@ export function BatchCard({
   studentCountLabel,
   tone = "lavender",
   avatars,
+  illustration,
   footerNote,
   href,
   actionLabel,
@@ -68,7 +74,7 @@ export function BatchCard({
       <AvatarGroup>
         {visibleAvatars.map((avatar) => (
           <Avatar key={`${avatar.name}-${avatar.initials}`}>
-            {avatar.src && <AvatarImage src={avatar.src} alt={avatar.name} />}
+            {avatar.src && <AvatarImage src={avatar.src} alt="" />}
             <AvatarFallback>{avatar.initials}</AvatarFallback>
           </Avatar>
         ))}
@@ -103,6 +109,18 @@ export function BatchCard({
         <p className="text-body-md opacity-85">{schedule}</p>
       </div>
 
+      {illustration && (
+        <div className="relative h-28 w-full overflow-hidden rounded-xl bg-surface/60">
+          <Image
+            src={illustration.src}
+            alt={illustration.alt}
+            fill
+            sizes="(max-width: 767px) 264px, (max-width: 1023px) 45vw, 320px"
+            className="object-cover"
+          />
+        </div>
+      )}
+
       {showFooter && (
         <div className="flex flex-col gap-3 pt-1">
           {footerNote && avatarGroupNode}
@@ -128,14 +146,14 @@ export function BatchCard({
                   <ArrowRight aria-hidden="true" />
                 </Button>
               ) : (
-                <Button
-                  size="icon"
+                <Link
+                  href={href}
+                  prefetch={true}
                   aria-label={actionLabel ?? `Open ${name}`}
-                  nativeButton={false}
-                  render={<Link href={href} prefetch={true} />}
+                  className={buttonVariants({ size: "icon" })}
                 >
                   <ArrowRight aria-hidden="true" />
-                </Button>
+                </Link>
               ))}
           </div>
         </div>

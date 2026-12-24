@@ -158,12 +158,12 @@ export function BottomNav({
       aria-label={label}
       className={cn(
         mode === "fixed"
-          ? "sticky bottom-0 z-30 mt-auto bg-background/95 px-5 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xs md:hidden"
+          ? "sticky bottom-0 z-30 mt-auto bg-background/95 px-3 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xs sm:px-5 md:hidden"
           : "w-full",
         className
       )}
     >
-      <div className="mx-auto flex w-full max-w-[390px] items-center justify-between gap-1 rounded-full border border-outline/60 bg-surface px-2.5 py-2 shadow-card">
+      <div className="mx-auto flex w-full max-w-[390px] items-center justify-between gap-0.5 rounded-full border border-outline/60 bg-surface px-1.5 py-2 shadow-card sm:gap-1 sm:px-2.5">
         {navItems.map((item) => {
           const isActive = item.id === activeId;
           const Icon = item.icon;
@@ -171,8 +171,8 @@ export function BottomNav({
           const itemClass = cn(
             "relative min-h-11 rounded-full transition-[color,background-color,opacity,transform] duration-[var(--duration-state-change)] ease-state-change outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-50",
             isActive
-              ? "inline-flex shrink-0 items-center justify-center gap-1.5 bg-primary px-3.5 py-2 text-on-primary"
-              : "flex min-w-11 flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1 text-on-surface-muted hover:text-on-surface"
+              ? "inline-flex shrink-0 items-center justify-center gap-1 bg-primary px-2.5 py-2 text-on-primary sm:gap-1.5 sm:px-3.5"
+              : "flex min-w-11 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1 text-on-surface-muted hover:text-on-surface"
           );
 
           return renderNavElement(
@@ -187,14 +187,14 @@ export function BottomNav({
               <Icon
                 className={cn(
                   "shrink-0",
-                  isActive ? "size-[18px]" : "size-5"
+                  isActive ? "size-4 sm:size-[18px]" : "size-5"
                 )}
                 strokeWidth={isActive ? 2.25 : 1.9}
                 aria-hidden="true"
               />
               <span
                 className={cn(
-                  "max-w-full truncate text-label-sm",
+                  "max-w-full whitespace-nowrap text-label-sm",
                   isActive ? "font-semibold" : "font-medium"
                 )}
               >

@@ -7,7 +7,11 @@ export type StatCardTone = "surface" | PastelTone;
 
 export interface StatCardProps {
   label: string;
+  /** Optional shorter visual label rendered below `sm` (screen readers still read `label`). */
+  shortLabel?: string;
   value: string | number;
+  /** Optional compact formatted value rendered below `sm` (e.g. `₹32.5k`). */
+  compactValue?: string | number;
   subtitle?: string;
   icon?: React.ReactNode;
   tone?: StatCardTone;
@@ -23,7 +27,9 @@ export interface StatCardProps {
  */
 export function StatCard({
   label,
+  shortLabel,
   value,
+  compactValue,
   subtitle,
   icon,
   tone = "lavender",
@@ -44,14 +50,14 @@ export function StatCard({
       className={cn(
         "h-full gap-0",
         isCompact
-          ? "rounded-lg px-3.5 py-3.5 sm:px-4 sm:py-4"
-          : "rounded-2xl px-5 py-5",
+          ? "rounded-lg px-3 py-3 sm:px-4 sm:py-4"
+          : "rounded-2xl px-4 py-4 lg:px-5 lg:py-5",
         className
       )}
     >
       <div
         className={cn(
-          "flex h-full items-center justify-between gap-3",
+          "flex h-full items-center justify-between gap-2.5 lg:gap-3",
           isCompact && "items-start"
         )}
       >
@@ -59,27 +65,44 @@ export function StatCard({
           <span
             className={cn(
               "truncate text-label-sm",
-              isSurface ? "text-on-surface-muted" : "opacity-80"
+              isSurface ? "text-on-surface-muted" : "opacity-85"
             )}
           >
-            {label}
+            {shortLabel ? (
+              <>
+                <span className="sr-only sm:hidden">{label}</span>
+                <span aria-hidden="true" className="sm:hidden">
+                  {shortLabel}
+                </span>
+                <span className="hidden sm:inline">{label}</span>
+              </>
+            ) : (
+              label
+            )}
           </span>
           <span
             className={cn(
-              "truncate tabular-nums",
+              "whitespace-nowrap tabular-nums",
               isCompact
-                ? "text-title-md font-bold sm:text-title-lg"
-                : "mt-0.5 text-display-lg"
+                ? "truncate text-title-md font-bold sm:text-title-lg"
+                : "mt-0.5 text-headline-lg font-extrabold xl:text-display-lg"
             )}
           >
-            {value}
+            {compactValue !== undefined ? (
+              <>
+                <span className="sm:hidden">{compactValue}</span>
+                <span className="hidden sm:inline">{value}</span>
+              </>
+            ) : (
+              value
+            )}
           </span>
           {subtitle && (
             <span
               className={cn(
                 "truncate text-label-sm",
                 isCompact ? "mt-0.5" : "mt-1",
-                isSurface ? "text-on-surface-muted" : "opacity-80"
+                isSurface ? "text-on-surface-muted" : "opacity-85"
               )}
             >
               {subtitle}
@@ -91,7 +114,7 @@ export function StatCard({
           <span
             aria-hidden="true"
             className={cn(
-              "flex size-12 shrink-0 items-center justify-center rounded-full",
+              "hidden size-11 shrink-0 items-center justify-center rounded-full lg:flex xl:size-12",
               isSurface
                 ? "bg-surface-subtle text-on-surface"
                 : "bg-surface text-on-surface shadow-card"

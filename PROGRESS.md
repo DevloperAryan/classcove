@@ -3,7 +3,7 @@
 Agent: read this before every task. Update it after each task is tested. Keep it short.
 
 ## Current step
-Auth & onboarding UI built and verified (`/tutor/login`, `/tutor/setup`, `/s/login` — UI only); next: `/` splash/login or remaining screens
+My Batches (`/tutor/batches`), Batch Details (`/tutor/batches/[batchId]`), and Create/Edit Batch (`/tutor/batches/new`, `.../edit`) built and verified (UI only, shared in-memory state + global Sonner `<Toaster />`); next: Students Directory (`/tutor/students`) or `/` splash/login
 
 ## Done
 - Next.js project, shadcn init, packages installed
@@ -27,10 +27,10 @@ Auth & onboarding UI built and verified (`/tutor/login`, `/tutor/setup`, `/s/log
 | Tutor Login & Register (`/tutor/login`) | Done (adapt) | Done (design) | Yes (L+D) | Yes (UI only) |
 | Student Login (`/s/login`) | Done (design) | Done (adapt) | Yes (L+D) | Yes (UI only) |
 | Tutor Setup (`/tutor/setup`) | Done (design) | Done (adapt) | Yes (L+D) | Yes (UI only) |
-| Tutor Dashboard (`/tutor`) | Todo (design) | Todo (design) | Todo (L+D design) | Placeholder |
-| My Batches (`/tutor/batches`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
-| Batch Details (`/tutor/batches/[batchId]`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
-| Create / Edit Batch (`/tutor/batches/new`, `.../edit`) | Todo (design) | Todo (dialog/adapt) | Todo (L+D design) | Placeholder |
+| Tutor Dashboard (`/tutor`) | Done (design) | Done (design) | Yes (L+D) | Yes (UI only) |
+| My Batches (`/tutor/batches`) | Done (design) | Done (self-designed) | Yes (L+D) | Yes (UI only) |
+| Batch Details (`/tutor/batches/[batchId]`) | Done (design) | Done (self-designed) | Yes (L+D) | Yes (UI only) |
+| Create / Edit Batch (`/tutor/batches/new`, `.../edit`) | Done (design) | Done (dialog + self-designed page/preview) | Yes (L+D) | Yes (UI only) |
 | Students Directory (`/tutor/students`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
 | Student Profile — Tutor view (`/tutor/students/[studentId]`) | Todo (design) | Todo (adapt) | Todo (L+D design) | Placeholder |
 | Add Student (`/tutor/students/new`) | Todo (design) | Todo (dialog/adapt) | Todo (L+D design) | Placeholder |
@@ -65,6 +65,8 @@ Auth & onboarding UI built and verified (`/tutor/login`, `/tutor/setup`, `/s/log
 - None yet
 
 ## Log (newest first, one line per task)
+- 2026-12-24: Built & verified UI-only My Batches (`/tutor/batches`), Batch Details (`/tutor/batches/[batchId]`), and Create/Edit Batch (`/tutor/batches/new`, `.../edit`) with self-designed desktop layouts, global themed Sonner `<Toaster />` (`top-center` on phone, `bottom-right` on md+), deterministic ID-based batch colors (`getBatchTone`), `startTime`/`endTime` ranges, zod/RHF validation, shared `BatchesDemoProvider`, `ConfirmDialog`, loading/empty states, and QA polish fixes (`tsc`, `lint`, `build` 33/33, Chrome QA 360px–1440px L+D, 6/6 re-verification)
+- 2026-12-23: Built & verified UI-only Tutor Dashboard (`/tutor`) with shared consistent `src/lib/sample-data.ts`, `src/lib/format.ts`, `src/lib/calculations.ts`, dashboard assets in `public/images/`, loading/empty preview states (`?state=loading|empty`), and responsive QA fixes (`tsc`, `lint`, `build`, Chrome QA 360px–1440px L+D, Lighthouse A11y/BP/Agentic 100)
 - 2026-12-23: Built & verified UI-only `/tutor/login` (with Register + Forgot Password sheet), `/tutor/setup` (live desktop preview + photo picker), and `/s/login` (Phone + Password); fixed dark-mode `Checkbox` checked specificity, mobile Coaching Photo wrap, tablet spacing, non-breaking `₹`, and semantic preview links (`tsc`, `lint`, `build`, Lighthouse 100s, Chrome QA across 360px–1440px L+D)
 - 2026-12-23: Completed UI Step 2 Part 2 (`StatCard`, `BatchCard`, `StudentRow`, `ResponsiveTable`, `FormSheet`) on `/preview` and marked Steps 2 & 3 complete in `PROGRESS.md`
 - 2026-12-23: Closed Step 3 with fixes: `createCn` custom font-size config + 13 `ui/*` imports, role-home `Logo` links, Server Component shells + optimistic active tab + `prefetch` + `loading.tsx`, and updated `PROGRESS.md` (`/s/*` routes + pending Step 2 feature components)

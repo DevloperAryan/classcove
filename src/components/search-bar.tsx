@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export interface SearchBarProps {
+  id?: string;
+  name?: string;
   value: string;
   onValueChange: (value: string) => void;
   onSubmit?: (value: string) => void;
@@ -22,6 +24,8 @@ export interface SearchBarProps {
  * Pill search bar with accessible clear and optional filter trigger buttons.
  */
 export function SearchBar({
+  id,
+  name = "q",
   value,
   onValueChange,
   onSubmit,
@@ -33,6 +37,9 @@ export function SearchBar({
   disabled = false,
   className,
 }: SearchBarProps) {
+  const reactId = React.useId();
+  const inputId = id ?? reactId;
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onSubmit?.(value);
@@ -53,6 +60,8 @@ export function SearchBar({
         aria-hidden="true"
       />
       <input
+        id={inputId}
+        name={name}
         type="search"
         value={value}
         disabled={disabled}
