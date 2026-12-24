@@ -1,27 +1,15 @@
-import { Award } from "lucide-react";
-import { EmptyState } from "@/components/empty-state";
-import { PageHeader } from "@/components/page-header";
+import { Suspense } from "react";
+import { TestResultView } from "@/components/tutor/tests/test-result-view";
+import { TestResultSkeleton } from "@/components/tutor/tests/tests-skeletons";
 
-export default function TutorTestResultPage() {
+export default async function TutorTestResultPage({
+  params,
+}: PageProps<"/tutor/tests/[testId]">) {
+  const { testId } = await params;
+
   return (
-    <>
-      <PageHeader
-        backHref="/tutor/tests"
-        eyebrow="Tests & Marks"
-        title="Test Results"
-        subtitle="Class average, top score, and tied rankings within the batch."
-      />
-
-      <EmptyState
-        icon={<Award className="size-6" />}
-        tone="mustard"
-        title="Test result sheet coming soon"
-        description="Student rankings, percentages, and absent statuses will appear here."
-        action={{
-          label: "Back to Tests",
-          href: "/tutor/tests",
-        }}
-      />
-    </>
+    <Suspense fallback={<TestResultSkeleton />}>
+      <TestResultView testId={testId} />
+    </Suspense>
   );
 }

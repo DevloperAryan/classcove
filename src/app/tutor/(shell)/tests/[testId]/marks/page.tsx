@@ -1,27 +1,15 @@
-import { FilePenLine } from "lucide-react";
-import { EmptyState } from "@/components/empty-state";
-import { PageHeader } from "@/components/page-header";
+import { Suspense } from "react";
+import { EnterMarksView } from "@/components/tutor/tests/enter-marks-view";
+import { EnterMarksSkeleton } from "@/components/tutor/tests/tests-skeletons";
 
-export default function TutorEnterMarksPage() {
+export default async function TutorEnterMarksPage({
+  params,
+}: PageProps<"/tutor/tests/[testId]/marks">) {
+  const { testId } = await params;
+
   return (
-    <>
-      <PageHeader
-        backHref="/tutor/tests"
-        eyebrow="Tests & Marks"
-        title="Enter Marks"
-        subtitle="Record marks, mark absences, and add optional tutor remarks."
-      />
-
-      <EmptyState
-        icon={<FilePenLine className="size-6" />}
-        tone="mint"
-        title="Marks entry coming soon"
-        description="Partial mark entry, absence toggles, and live percentage calculation will appear here."
-        action={{
-          label: "Back to Tests",
-          href: "/tutor/tests",
-        }}
-      />
-    </>
+    <Suspense fallback={<EnterMarksSkeleton />}>
+      <EnterMarksView testId={testId} />
+    </Suspense>
   );
 }

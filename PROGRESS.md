@@ -4,7 +4,7 @@ Agent: read this before every task. Update it after each task is tested. Keep it
 
 ## Current step
 
-Students Directory (`/tutor/students`), Add Student (`/tutor/students/new`), and Student Profile (`/tutor/students/[studentId]`) built and verified (UI only, shared in-memory state + one-time sample credentials); next: Tests & Marks (`/tutor/tests`) or Fees Tracker (`/tutor/fees`) or `/` splash/login
+Tests & Marks (`/tutor/tests`, `/tutor/tests/new`, `/tutor/tests/[testId]`, `/tutor/tests/[testId]/marks`) built and verified (UI only, shared in-memory state); next: Fees Tracker (`/tutor/fees`), Announcements (`/tutor/announcements`), or `/` splash/login
 
 ## Done
 
@@ -39,9 +39,9 @@ Students Directory (`/tutor/students`), Add Student (`/tutor/students/new`), and
 | Student Profile — Tutor view (`/tutor/students/[studentId]`)       | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
 | Add Student (`/tutor/students/new`)                                | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
 | Tutor More (`/tutor/more`)                                         | Done (list)   | Done (list)                                | Yes               | Yes           |
-| Tests & Create Test (`/tutor/tests`, `/tutor/tests/new`)           | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
-| Enter Marks (`/tutor/tests/[testId]/marks`)                        | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
-| Test Result View (`/tutor/tests/[testId]`)                         | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
+| Tests & Create Test (`/tutor/tests`, `/tutor/tests/new`)           | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
+| Enter Marks (`/tutor/tests/[testId]/marks`)                        | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
+| Test Result View (`/tutor/tests/[testId]`)                         | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
 | Fees Tracker (`/tutor/fees`)                                       | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
 | Fee Detail (`/tutor/fees/[feeId]`)                                 | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
 | Add Payment Sheet (sheet on `/tutor/fees/[feeId]`)                 | Todo (design) | Todo (dialog)                              | Todo (L+D design) | No            |
@@ -73,6 +73,7 @@ Students Directory (`/tutor/students`), Add Student (`/tutor/students/new`), and
 
 ## Log (newest first, one line per task)
 
+- 2026-12-24: Built & verified UI-only Tests (`/tutor/tests`), Create Test (`/tutor/tests/new`), Test Result (`/tutor/tests/[testId]`), and Enter Marks (`/tutor/tests/[testId]/marks`) with self-designed desktop layouts, shared `TestsDemoProvider`, reused `computeTestResults` tie-ranking helper (`1, 2, 2, 4`), week strip/search/batch chips/By date & By batch toggle, numeric-keypad decimal validation, partial save, sticky Save bar above mobile bottom nav, unsaved-changes guard, and responsive QA fixes (`tsc`, `lint`, `build` 33/33, Chrome QA 360px–1440px L+D + focused re-verification)
 - 2026-12-24: Added UI-only student password reset (`Reset password` button -> `ConfirmDialog` -> one-time `FormSheet` with sample password + copy buttons on `/tutor/students/[studentId]`; `Forgot password?` inline message on `/s/login`) and noted server-action ownership check requirement in `PROGRESS.md`
 - 2026-12-24: Built & verified UI-only Students Directory (`/tutor/students`), Add Student (`/tutor/students/new` with one-time sample credentials & duplicate-phone warning), and Student Profile (`/tutor/students/[studentId]` with Edit Student sheet, current/past batches, tie-ranked test history, voided fee audit history, and relevant announcements) using self-designed desktop layouts (`next typegen`, `tsc`, `eslint`, `build` 33/33, browser QA 360px–1440px L+D + focused re-verification all pass)
 - 2026-12-24: Built & verified UI-only My Batches (`/tutor/batches`), Batch Details (`/tutor/batches/[batchId]`), and Create/Edit Batch (`/tutor/batches/new`, `.../edit`) with self-designed desktop layouts, global themed Sonner `<Toaster />` (`top-center` on phone, `bottom-right` on md+), deterministic ID-based batch colors (`getBatchTone`), `startTime`/`endTime` ranges, zod/RHF validation, shared `BatchesDemoProvider`, `ConfirmDialog`, loading/empty states, and QA polish fixes (`tsc`, `lint`, `build` 33/33, Chrome QA 360px–1440px L+D, 6/6 re-verification)
