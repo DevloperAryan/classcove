@@ -269,3 +269,88 @@ export function computeFeeSummary(
     status,
   };
 }
+
+export interface ComputedFeesTrackerTotals {
+  totalDue: number;
+  collected: number;
+  pending: number;
+  collectionPct: number;
+  configuredCount: number;
+  pendingStudentsCount: number;
+  overdueCount: number;
+  statusCounts: {
+    all: number;
+    paid: number;
+    partial: number;
+    unpaid: number;
+    unset: number;
+  };
+}
+
+/**
+ * Returns clamped 0–100 integer payment progress percentage for a fee record.
+ */
+export function computeFeeProgressPct(
+  paidTotal: number,
+  totalAmount: number | null
+): number {
+  if (totalAmount === null || totalAmount <= 0) return 0;
+  return Math.max(0, Math.min(100, Math.round((paidTotal / totalAmount) * 100)));
+}
+
+/**
+ * Aggregates Fees Tracker KPI totals, status counts, and overdue count from
+ * the shared `computeFeeSummary` helper so Dashboard, Student Profiles, and
+ * Fees Tracker stay in exact agreement.
+ */
+export function computeFeesTrackerTotals(
+  records: readonly (CalculableFeeRecord & { studentId?: string })[],
+  payments: readonly CalculableFeePayment[],
+  referenceDate?: string
+): ComputedFeesTrackerTotals {
+  let totalDue = 0;
+  let collected = 0;
+  let pending = 0;
+  let configuredCount = 0;
+  let overdueCount = 0;
+
+  const statusCounts = {
+    all: records.length,
+    paid: 0,
+    partial: 0,
+    unpaid: 0,
+    unset: 0,
+  };
+  const pendingStudentIds = new Set<string>();
+
+  for (const record of records) {
+    const summary = computeFeeSummary(record, payments);
+    statusCounts[summary.status] += 1;
+
+    if (summary.totalAmount !== null) {
+      configuredCount += 1;
+      totalDue += summary.totalAmount;
+      collected += summary.paidTotal;
+      pending += summary.pendingAmount;
+
+      if (summary.pendingAmount > 0) {
+        pendingStudentIds.add(record.studentId ?? record.id);
+        if (referenceDate && record.dueDate && record.dueDate < referenceDate) {
+          overdueCount += 1;
+        }
+      }
+    }
+  }
+
+  return {
+    totalDue,
+    collected,
+    pending,
+    collectionPct:
+      totalDue > 0 ? Math.min(100, Math.round((collected / totalDue) * 100)) : 0,
+    configuredCount,
+    pendingStudentsCount: pendingStudentIds.size,
+    overdueCount,
+    statusCounts,
+  };
+}

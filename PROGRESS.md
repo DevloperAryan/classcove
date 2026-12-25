@@ -4,7 +4,7 @@ Agent: read this before every task. Update it after each task is tested. Keep it
 
 ## Current step
 
-Tests & Marks (`/tutor/tests`, `/tutor/tests/new`, `/tutor/tests/[testId]`, `/tutor/tests/[testId]/marks`) built and verified (UI only, shared in-memory state); next: Fees Tracker (`/tutor/fees`), Announcements (`/tutor/announcements`), or `/` splash/login
+Fees Tracker (`/tutor/fees`), Fee Detail (`/tutor/fees/[feeId]`), and Add Payment sheet built and verified (UI only, shared in-memory state); next: Announcements (`/tutor/announcements`), Tutor Settings (`/tutor/settings`), or `/` splash/login
 
 ## Done
 
@@ -42,9 +42,9 @@ Tests & Marks (`/tutor/tests`, `/tutor/tests/new`, `/tutor/tests/[testId]`, `/tu
 | Tests & Create Test (`/tutor/tests`, `/tutor/tests/new`)           | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
 | Enter Marks (`/tutor/tests/[testId]/marks`)                        | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
 | Test Result View (`/tutor/tests/[testId]`)                         | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
-| Fees Tracker (`/tutor/fees`)                                       | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
-| Fee Detail (`/tutor/fees/[feeId]`)                                 | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
-| Add Payment Sheet (sheet on `/tutor/fees/[feeId]`)                 | Todo (design) | Todo (dialog)                              | Todo (L+D design) | No            |
+| Fees Tracker (`/tutor/fees`)                                       | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
+| Fee Detail (`/tutor/fees/[feeId]`)                                 | Done (design) | Done (self-designed)                       | Yes (L+D)         | Yes (UI only) |
+| Add Payment Sheet (sheet on `/tutor/fees/[feeId]`)                 | Done (design) | Done (dialog, self-designed)               | Yes (L+D)         | Yes (UI only) |
 | Announcements (`/tutor/announcements`, `/tutor/announcements/new`) | Todo (design) | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
 | Tutor Settings (`/tutor/settings`)                                 | Todo (adapt)  | Todo (adapt)                               | Todo (L+D design) | Placeholder   |
 | Student Home (`/s`)                                                | Todo (design) | Todo (design)                              | Todo (L+D design) | Placeholder   |
@@ -73,6 +73,7 @@ Tests & Marks (`/tutor/tests`, `/tutor/tests/new`, `/tutor/tests/[testId]`, `/tu
 
 ## Log (newest first, one line per task)
 
+- 2026-12-25: Built & verified UI-only Fees Tracker (`/tutor/fees`), Fee Detail (`/tutor/fees/[feeId]`), and Add Payment / Add Fee / Edit Fee / Void Payment sheets with self-designed desktop layouts, shared `FeesDemoProvider`, extended `computeFeesTrackerTotals`/`computeFeeProgressPct` helpers in `src/lib/calculations.ts`, zod schemas, `en-IN` rupee formatting, overpayment blocking, `Mark as Paid` confirm dialog, non-destructive void audit trail, and responsive QA polish fixes (`tsc`, `lint`, `build` 33/33, Chrome QA 360px–1440px L+D + re-verification)
 - 2026-12-24: Built & verified UI-only Tests (`/tutor/tests`), Create Test (`/tutor/tests/new`), Test Result (`/tutor/tests/[testId]`), and Enter Marks (`/tutor/tests/[testId]/marks`) with self-designed desktop layouts, shared `TestsDemoProvider`, reused `computeTestResults` tie-ranking helper (`1, 2, 2, 4`), week strip/search/batch chips/By date & By batch toggle, numeric-keypad decimal validation, partial save, sticky Save bar above mobile bottom nav, unsaved-changes guard, and responsive QA fixes (`tsc`, `lint`, `build` 33/33, Chrome QA 360px–1440px L+D + focused re-verification)
 - 2026-12-24: Added UI-only student password reset (`Reset password` button -> `ConfirmDialog` -> one-time `FormSheet` with sample password + copy buttons on `/tutor/students/[studentId]`; `Forgot password?` inline message on `/s/login`) and noted server-action ownership check requirement in `PROGRESS.md`
 - 2026-12-24: Built & verified UI-only Students Directory (`/tutor/students`), Add Student (`/tutor/students/new` with one-time sample credentials & duplicate-phone warning), and Student Profile (`/tutor/students/[studentId]` with Edit Student sheet, current/past batches, tie-ranked test history, voided fee audit history, and relevant announcements) using self-designed desktop layouts (`next typegen`, `tsc`, `eslint`, `build` 33/33, browser QA 360px–1440px L+D + focused re-verification all pass)
